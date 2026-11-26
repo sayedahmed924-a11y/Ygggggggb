@@ -1,0 +1,419 @@
+
+<!--For Compatibility View DONT REMOVE THIS COMMENT  -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<link rel="stylesheet" type="text/css" href="/extjs/resources/css/ext-all-embedded-css/ext.axd?v=21945" />
+
+	<link rel="stylesheet" type="text/css" href="/ux/extensions/desktop/css/desktop-embedded-css/ext.axd?v=21945" />
+<meta HTTP-EQUIV="Pragma" content="no-cache" /><meta http-equiv="X-UA-Compatible" value="IE=7" /><meta HTTP-EQUIV="Expires" content="-1" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
+	Student Information System
+</title>
+    <script src="../js/MessagesManager.js" type="text/javascript"></script>
+     <style type="text/css">        
+        .start-button {
+            background-image: url(../SiteImages/Icons/vista_start_button.gif) !important;
+        }
+        
+        .shortcut-icon {
+            width: 48px;
+            height: 48px;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/window.png", sizingMethod="scale");
+        }
+        .icon-grid48 {
+            background-image: url('../SiteImages/Icons/grid48x48.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/grid48x48.png", sizingMethod="scale");
+        }
+        	.icon-unlock {
+            background-image: url('../SiteImages/Icons/unlock.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/unlock.png", sizingMethod="scale");
+        }
+        .icon-exams {
+            background-image: url('../SiteImages/Icons/exams.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/exams.png", sizingMethod="scale");
+        }
+        .icon-UpdateSubjects {
+            background-image: url('../SiteImages/Icons/UpdateSubjects.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/UpdateSubjects.png", sizingMethod="scale");
+        }
+        .icon-UpdateSchedule {
+            background-image: url('../SiteImages/Icons/UpdateSchedule.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/UpdateSchedule.png", sizingMethod="scale");
+        }
+        .icon-UpdateStudents {
+            background-image: url('../SiteImages/Icons/UpdateStudents.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/UpdateStudents.png", sizingMethod="scale");
+        }
+         .icon-image {
+            background-image: url('../SiteImages/Icons/image.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/image.png", sizingMethod="scale");
+        }
+        .icon-Modify {
+            background-image: url('../SiteImages/Icons/Modify.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/Modify.png", sizingMethod="scale");
+        }
+        .icon-committee {
+            background-image: url('../SiteImages/Icons/committee.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/committee.png", sizingMethod="scale");
+        }
+        .icon-ChangeStudentDepartment {
+            background-image: url('../SiteImages/Icons/ChangeStudentDepartment.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/ChangeStudentDepartment.png", sizingMethod="scale");
+        }                                
+        .icon-user48 {
+            background-image: url('../SiteImages/Icons/user48x48.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/user48x48.png", sizingMethod="scale");
+        }
+         .add {
+            background-image: url('../SiteImages/Icons/user48x48.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/user48x48.png", sizingMethod="scale");
+        }
+        .icon-window48 {
+            background-image: url('../SiteImages/Icons/window48x48.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/window48x48.png", sizingMethod="scale");
+        }
+        .icon-ClassWork {
+            background-image: url('../SiteImages/Icons/ClassWork.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/ClassWork.png", sizingMethod="scale");
+        }        
+        .icon-ClassWork2 {
+            background-image: url('../SiteImages/Icons/ClassWork2.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/ClassWork2.png", sizingMethod="scale");
+        }        
+        .icon-AdvisingHelper {
+            background-image: url('../SiteImages/Icons/AdvisingHelper.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/AdvisingHelper.png", sizingMethod="scale");
+        }
+        .icon-GPATranscript {
+            background-image: url('../SiteImages/Icons/GPATranscript.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/GPATranscript.png", sizingMethod="scale");
+        }
+        .icon-GraduationReport {
+            background-image: url('../SiteImages/Icons/GraduationReport.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/GraduationReport.png", sizingMethod="scale");
+        }
+        .icon-co-Exam {
+            background-image: url('../SiteImages/Icons/co-Exam.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/co-Exam.png", sizingMethod="scale");
+        }
+        .icon-join {
+            background-image: url('../SiteImages/Icons/join.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/join.png", sizingMethod="scale");
+        }
+        .dd {
+            background-image: url('../SiteImages/Icons/registrations.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/registrations.png", sizingMethod="scale");
+        }
+        
+        .icon-Configuration 
+        {
+            
+            background-image: url('../SiteImages/Icons/programsettings.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/programsettings.png", sizingMethod="scale");
+        }
+        
+        
+        .icon-find {
+            background-image: url('../SiteImages/Icons/find.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/find.png", sizingMethod="scale");
+        }
+        .icon-accepted {
+            background-image: url('../SiteImages/Icons/accepted.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/accepted.png", sizingMethod="scale");
+        }
+         .icon-Rejected {
+            background-image: url('../SiteImages/Icons/Rejected.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/Rejected.png", sizingMethod="scale");
+        }
+        .icon-money2 {
+            background-image: url('../SiteImages/Icons/money2.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/money2.png", sizingMethod="scale");
+        }
+        .icon-grants {
+            background-image: url('../SiteImages/Icons/grants.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/grants.png", sizingMethod="scale");
+        }
+        .icon-MailSystem {
+            background-image: url('../SiteImages/Icons/MailSystem.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/MailSystem.png", sizingMethod="scale");
+        }
+        .icon-PrepareRegistration {
+            background-image: url('../SiteImages/Icons/PrepareRegistration.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/PrepareRegistration.png", sizingMethod="scale");
+        }
+        .icon-PrevTermTimeTable {
+            background-image: url('../SiteImages/Icons/PrevTermTimeTable.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/PrevTermTimeTable.png", sizingMethod="scale");
+        }
+        .icon-Profile {
+            background-image: url('../SiteImages/Icons/Profile.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/Profile.png", sizingMethod="scale");
+        }
+        .icon-ProgramSIS {
+            background-image: url('../SiteImages/Icons/ProgramSIS.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/ProgramSIS.png", sizingMethod="scale");
+        }       
+        .icon-registration {
+            background-image: url('../SiteImages/Icons/registration.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/registration.png", sizingMethod="scale");
+        }      
+         .icon-spy {
+            background-image: url('../SiteImages/Icons/spy.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/spy.png", sizingMethod="scale");
+        }      
+        .icon-foreign {
+            background-image: url('../SiteImages/Icons/foreign.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/foreign.png", sizingMethod="scale");
+        }      
+        .icon-history {
+            background-image: url('../SiteImages/Icons/history.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/history.png", sizingMethod="scale");
+        }      
+        .icon-TimeTable {
+            background-image: url('../SiteImages/Icons/TimeTable.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/TimeTable.png", sizingMethod="scale");
+        }                                                                                       
+        .icon-Transcript {
+            background-image: url('../SiteImages/Icons/Transcript.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/Transcript.png", sizingMethod="scale");
+        }
+        .icon-Statistics {
+            background-image: url('../SiteImages/Icons/statistics.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/statistics.png", sizingMethod="scale");
+        }              
+        .icon-Warning {
+            background-image: url('../SiteImages/Icons/Warning.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/Warning.png", sizingMethod="scale");
+        }       
+.icon-Uploader {
+            background-image: url('../SiteImages/Icons/Uploader.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/Uploader.png", sizingMethod="scale");
+        } 
+
+
+.icon-AddSubjectToStudent {
+            background-image: url('../SiteImages/Icons/AddSubjectToStudent.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/AddSubjectToStudent.png", sizingMethod="scale");
+        } 
+        .icon-EditSubjects {
+            background-image: url('../SiteImages/Icons/EditSubjects.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/EditSubjects.png", sizingMethod="scale");
+        }
+.icon-ExamSchedule {
+            background-image: url('../SiteImages/Icons/ExamSchedule.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/ExamSchedule.png", sizingMethod="scale");
+        } 
+.icon-GpaRules {
+            background-image: url('../SiteImages/Icons/GpaRules.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/GpaRules.png", sizingMethod="scale");
+        } 
+.icon-books {
+            background-image: url('../SiteImages/Icons/books.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/books.png", sizingMethod="scale");
+        }
+.icon-ManageAccounts {
+            background-image: url('../SiteImages/Icons/ManageAccounts.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/ManageAccounts.png", sizingMethod="scale");
+        } 
+.icon-NewStudents {
+            background-image: url('../SiteImages/Icons/NewStudents.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/NewStudents.png", sizingMethod="scale");
+        } 
+.icon-PrerequisiteSelection {
+            background-image: url('../SiteImages/Icons/PrerequisiteSelection.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/PrerequisiteSelection.png", sizingMethod="scale");
+        } 
+.icon-programsettings {
+            background-image: url('../SiteImages/Icons/programsettings.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/programsettings.png", sizingMethod="scale");
+        }          
+.icon-RequestWithdraw {
+            background-image: url('../SiteImages/Icons/RequestWithdraw.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/RequestWithdraw.png", sizingMethod="scale");
+        }
+.icon-Reports {
+            background-image: url('../SiteImages/Icons/Reports.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/Reports.png", sizingMethod="scale");
+        } 
+        .icon-Tasks {
+            background-image: url('../SiteImages/Icons/Tasks.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/Tasks.png", sizingMethod="scale");
+        }
+.icon-TableEntry {
+            background-image: url('../SiteImages/Icons/TableEntry.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/TableEntry.png", sizingMethod="scale");
+        } 
+      .icon-ResultStatistics {
+            background-image: url('../SiteImages/Icons/ResultStatistics.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/ResultStatistics.png", sizingMethod="scale");
+        } 
+  .icon-Print {
+            background-image: url('../SiteImages/Icons/Print.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/Print.png", sizingMethod="scale");
+        } 
+  .icon-DownloadExcel {
+            background-image: url('../SiteImages/Icons/DownloadExcel.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/DownloadExcel.png", sizingMethod="scale");
+        }                
+  .icon-Results {
+            background-image: url('../SiteImages/Icons/Results.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/Results.png", sizingMethod="scale");
+        } 
+         .icon-Results {
+            background-image: url('../SiteImages/Icons/Results.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/Results.png", sizingMethod="scale");
+        }
+         .icon-GeneralReport {
+            background-image: url('../SiteImages/Icons/GeneralReport.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/GeneralReport.png", sizingMethod="scale");
+        }
+         .icon-Reportss {
+            background-image: url('../SiteImages/Icons/Reportss.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/Reportss.png", sizingMethod="scale");
+        } 
+      .icon-icon1 {
+            background-image: url('../SiteImages/Icons/icon1.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/icon1.png", sizingMethod="scale");
+        } 
+        .icon-icon2 {
+            background-image: url('../SiteImages/Icons/icon2.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/icon2.png", sizingMethod="scale");
+        } 
+        .icon-icon3 {
+            background-image: url('../SiteImages/Icons/icon3.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/icon3.png", sizingMethod="scale");
+        } 
+        .icon-icon4 {
+            background-image: url('../SiteImages/Icons/icon4.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/icon4.png", sizingMethod="scale");
+        } 
+        .icon-icon5 {
+            background-image: url('../SiteImages/Icons/icon5.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/icon5.png", sizingMethod="scale");
+        } 
+        .icon-icon6 {
+            background-image: url('../SiteImages/Icons/icon6.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/icon6.png", sizingMethod="scale");
+        } 
+        .icon-icon7 {
+            background-image: url('../SiteImages/Icons/icon7.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/icon7.png", sizingMethod="scale");
+        } 
+        .icon-icon8 {
+            background-image: url('../SiteImages/Icons/icon8.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/icon8.png", sizingMethod="scale");
+        } 
+        .icon-icon9 {
+            background-image: url('../SiteImages/Icons/icon9.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/icon9.png", sizingMethod="scale");
+        } 
+        .icon-icon10 {
+            background-image: url('../SiteImages/Icons/icon10.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/icon10.png", sizingMethod="scale");
+        } 
+        .icon-icon11 {
+            background-image: url('../SiteImages/Icons/icon11.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/icon11.png", sizingMethod="scale");
+        } 
+        .icon-icon12 {
+            background-image: url('../SiteImages/Icons/icon12.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/icon12.png", sizingMethod="scale");
+        } 
+        .icon-icon13 {
+            background-image: url('../SiteImages/Icons/icon13.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/icon13.png", sizingMethod="scale");
+        } 
+        .icon-icon14 {
+            background-image: url('../SiteImages/Icons/icon14.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/icon14.png", sizingMethod="scale");
+        } 
+        .icon-icon15 {
+            background-image: url('../SiteImages/Icons/icon15.png') !important;
+            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../SiteImages/Icons/icon15.png", sizingMethod="scale");
+        } 
+        .desktopEl {
+            position: absolute !important;
+        }
+    </style>
+    
+
+	<script type="text/javascript" src="/extjs/adapter/ext/ext-base-js/ext.axd?v=21945"></script>
+	<script type="text/javascript" src="/extjs/ext-all-js/ext.axd?v=21945"></script>
+	<script type="text/javascript" src="/extnet/extnet-core-js/ext.axd?v=21945"></script>
+	<script type="text/javascript" src="/ux/extensions/desktop/js/Desktop-js/ext.axd?v=21945"></script>
+	<script type="text/javascript">
+	//<![CDATA[
+		Ext.net.ResourceMgr.init({id:"ResourceManager1",BLANK_IMAGE_URL:"/extjs/resources/images/default/s-gif/ext.axd",aspForm:"form1",theme:"blue",icons:["Wrench","LayoutEdit","Disconnect","Folder"]});Ext.onReady(function(){Ext.QuickTips.init();Ext.apply(Ext.net.DirectMethods, { LoadWindowControl:function(WindowID,ControlPath,config){Ext.net.DirectMethod.request("LoadWindowControl",Ext.applyIf(config || {}, {params:{WindowID:WindowID,ControlPath:ControlPath}}));} });new Ext.app.App({id:"MainDesktop",getModules:function(){return [new Ext.app.Module({id:"mdl_win_3000",windowID:"win_3000"}),new Ext.app.Module({id:"mdl_win_3002",windowID:"win_3002"}),new Ext.app.Module({id:"mdl_win_3017",windowID:"win_3017"}),new Ext.app.Module({id:"mdl_win_3028",windowID:"win_3028"})];},getStartConfig:function(){return {width:400,toolsWidth:227,height:400,title:"Start Menu",toolItems:[{id:"ctl69",xtype:"menuitem",iconCls:"icon-wrench",text:"Refresh",directEvents:{click:{fn:function(item,e){var params=arguments;Ext.net.DirectEvent.confirmRequest({control:this});},delay:20}}},{id:"ChPass",xtype:"menuitem",iconCls:"icon-wrench",text:"Change Password",directEvents:{click:{fn:function(item,e){var params=arguments;Ext.net.DirectEvent.confirmRequest({control:this});},delay:20}}},{id:"mi_ChangeLanguage",xtype:"menuitem",iconCls:"icon-layoutedit",text:"Switch current language",directEvents:{click:{fn:function(item,e){var params=arguments;Ext.net.DirectEvent.confirmRequest({control:this});},delay:20}}},{id:"ctl71",xtype:"menuitem",iconCls:"icon-disconnect",text:"Logout",directEvents:{click:{fn:function(item,e){var params=arguments;Ext.net.DirectEvent.confirmRequest({eventMask:{showMask:true,msg:"...السلام عليكم ورحمة الله وبركاته",minDelay:1000},control:this});},delay:20}}},{id:"ctl73",xtype:"menuseparator"}],items:[{id:"MenuItem4",xtype:"menuitem",hideOnClick:false,iconCls:"icon-folder",text:"All",menu:{id:"Menu2",xtype:"menu"}},{id:"ctl79",xtype:"menuseparator"}]};},getStartButtonConfig:function(){return {iconCls:"start-button"};},backgroundColor:"Black",shortcutTextColor:"White",wallpaper:"../MyIHandler.ashx?image=",listeners:{shortcutclick:{fn:function(id,e){ if (id=='mdl_win_3000'){win_3000.show();} if (id=='mdl_win_3002'){win_3002.show();Ext.net.DirectMethods.LoadWindowControl('win_3002','~/SIS/Modules/Students/StudentTranscript.ascx');}  if (id=='mdl_win_3017'){win_3017.show();} if (id=='mdl_win_3028'){win_3028.show();}}}}});new Ext.net.DesktopWindow({id:"win_3000",maximizable:true,minimizable:true,hidden:true,height:500,width:700,autoLoad:{url:"Modules/MetaLoader.aspx?path=~/SIS/Modules/Students/StudentData.ascx",scripts:true,mode:"iframe",showMask:true},title:"بيانات الطالب",maximized:true,manager:MainDesktop.desktop.getManager(),desktop:MainDesktop.desktop});new Ext.net.DesktopWindow({id:"win_3002",maximizable:true,minimizable:true,hidden:true,autoScroll:true,height:500,width:700,title:"كشف الدرجات",maximized:true,manager:MainDesktop.desktop.getManager(),desktop:MainDesktop.desktop});new Ext.net.DesktopWindow({id:"win_3017",maximizable:true,minimizable:true,hidden:true,height:500,width:700,autoLoad:{url:"Modules/MetaLoader.aspx?path=~/SIS/Modules/Employees/Emulat.ascx",scripts:true,mode:"iframe",showMask:true},title:"محاكاة طالب",maximized:true,manager:MainDesktop.desktop.getManager(),desktop:MainDesktop.desktop});new Ext.net.DesktopWindow({id:"win_3028",maximizable:true,minimizable:true,hidden:true,height:500,width:700,autoLoad:{url:"Modules/MetaLoader.aspx?path=~/SIS/Modules/Committees/StudentsCommittees.ascx",scripts:true,mode:"iframe",showMask:true},title:"لجان الطالب",maximized:true,manager:MainDesktop.desktop.getManager(),desktop:MainDesktop.desktop});Ext.net.ResourceMgr.setTheme("/extjs/resources/css/ext-all-embedded-css/ext.axd?v=21945");win_3000.setPagePosition(0,0);win_3002.setPagePosition(0,0);win_3017.setPagePosition(0,0);win_3028.setPagePosition(0,0);});
+	//]]>
+	</script>
+</head>
+<body>
+    <form method="post" action="./Default.aspx" id="form1">
+<div class="aspNetHidden">
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="/wEPDwUKLTU5NzMzODEzNA9kFgICAw9kFgICAw8UKhJTeXN0ZW0uV2ViLlVJLlBhaXICDwUEYmFzZQ8WAh4JV2FsbHBhcGVyBRkuLi9NeUlIYW5kbGVyLmFzaHg/aW1hZ2U9ZA8FCXZzTWVtYmVycxQrAAQPBQdNb2R1bGVzDwIEFCsABBQrBAEPBQRiYXNlFgYeCE1vZHVsZUlEBQxtZGxfd2luXzMwMDAeCFdpbmRvd0lEBQh3aW5fMzAwMB4HQXV0b1J1bmgUKwQBDwUEYmFzZRYGHwEFDG1kbF93aW5fMzAwMh8CBQh3aW5fMzAwMh8DaBQrBAEPBQRiYXNlFgYfAQUMbWRsX3dpbl8zMDE3HwIFCHdpbl8zMDE3HwNoFCsEAQ8FBGJhc2UWBh8BBQxtZGxfd2luXzMwMjgfAgUId2luXzMwMjgfA2gPBQlTdGFydE1lbnUUKwQBDwUEYmFzZRYIHgVXaWR0aAKQAx4GSGVpZ2h0ApADHgpUb29sc1dpZHRoAuMBHgVUaXRsZQUKU3RhcnQgTWVudQ8FC1N0YXJ0QnV0dG9uFCsEAQ8FBGJhc2UWBB4EVGV4dGUeB0ljb25DbHMFDHN0YXJ0LWJ1dHRvbg8FCVNob3J0Y3V0cw8CBBQrAAQUKwQBDwUEYmFzZRYIHwEFDG1kbF93aW5fMzAwMB4KU2hvcnRjdXRJRAURc2hydF9tZGxfd2luXzMwMDAfCAUZ2KjZitin2YbYp9iqINin2YTYt9in2YTYqB8JBRhzaG9ydGN1dC1pY29uIGljb24taWNvbjIUKwQBDwUEYmFzZRYIHwEFDG1kbF93aW5fMzAwMh8KBRFzaHJ0X21kbF93aW5fMzAwMh8IBRXZg9i02YEg2KfZhNiv2LHYrNin2KofCQUac2hvcnRjdXQtaWNvbiBpY29uLVJlc3VsdHMUKwQBDwUEYmFzZRYIHwEFDG1kbF93aW5fMzAxNx8KBRFzaHJ0X21kbF93aW5fMzAxNx8IBRXZhdit2KfZg9in2Kkg2LfYp9mE2KgfCQUWc2hvcnRjdXQtaWNvbiBpY29uLXNweRQrBAEPBQRiYXNlFggfAQUMbWRsX3dpbl8zMDI4HwoFEXNocnRfbWRsX3dpbl8zMDI4HwgFFdmE2KzYp9mGINin2YTYt9in2YTYqB8JBRxzaG9ydGN1dC1pY29uIGljb24tY29tbWl0dGVlZBgBBR5fX0NvbnRyb2xzUmVxdWlyZVBvc3RCYWNrS2V5X18WBQUQUmVzb3VyY2VNYW5hZ2VyMQUId2luXzMwMDAFCHdpbl8zMDAyBQh3aW5fMzAxNwUId2luXzMwMjjL4t/+U/tFK+4udGueTSzrsXOM7iNt3SAgJWwCtjhmsA==" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['form1'];
+if (!theForm) {
+    theForm = document.form1;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="246FFBC3" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="/wEdAAIknbobke9MOnrrZf0CraNdBUdYWMLkI/tXuqI0HQ389HWkbeKJwX7ABGXJ1uFeVqBr7xqvF2sf4xoTi/5nPBPr" />
+</div>
+    <div>
+         
+        
+        <div id="x-desktop"><dl id="x-shortcuts"><dt id="mdl_win_3000-shortcut" ext:custom="true"><a href="#"><img src="/extjs/resources/images/default/s-gif/ext.axd" class="shortcut-icon icon-icon2"/><div class="x-shortcut-text">بيانات الطالب</div></a></dt><dt id="mdl_win_3002-shortcut" ext:custom="true"><a href="#"><img src="/extjs/resources/images/default/s-gif/ext.axd" class="shortcut-icon icon-Results"/><div class="x-shortcut-text">كشف الدرجات</div></a></dt><dt id="mdl_win_3017-shortcut" ext:custom="true"><a href="#"><img src="/extjs/resources/images/default/s-gif/ext.axd" class="shortcut-icon icon-spy"/><div class="x-shortcut-text">محاكاة طالب</div></a></dt><dt id="mdl_win_3028-shortcut" ext:custom="true"><a href="#"><img src="/extjs/resources/images/default/s-gif/ext.axd" class="shortcut-icon icon-committee"/><div class="x-shortcut-text">لجان الطالب</div></a></dt></dl>
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+
+
+                
+            
+
+
+
+
+
+
+
+</div><div id="ux-taskbar"><div id="ux-taskbar-start"></div><div id="ux-taskbuttons-panel"></div><div class="x-clear"></div></div>
+        
+           
+        
+
+    </div>
+   
+    </form>
+</body>
+</html>
