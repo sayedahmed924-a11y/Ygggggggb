@@ -147,10 +147,6 @@
       });
     }
 
-    // الربط العكسي: آخر جدول يُعالج أولاً، وأول جدول يُربط بآخر بداية قيد.
-    // لا يتم استخدام reverse على صفوف الجدول، لذلك يظل ترتيب المواد الداخلي ثابتاً.
-    transcriptTables = transcriptTables.reverse();
-
     if (transcriptTables.length > 0) {
       let curStage = "master";
       let detectedStage = "master";
@@ -167,7 +163,19 @@
       const failingGrades = new Set(["F", "FA", "W", "I", "UW", "NP", "غ", "راسب"]);
 
       let colMap = { code: 3, subject: 2, hours: 1, grade: 0 };
-      const rows = transcriptTables.flatMap(tbl => Array.from(tbl.querySelectorAll("tr")));
+      let rows = transcriptTables.flatMap(tbl => Array.from(tbl.querySelectorAll("tr")));
+
+      // عند تكرار «بداية قيد»، ابدأ من آخر ظهور لها فقط.
+      // هذا يستبعد كل المراحل/الفصول السابقة مع الحفاظ على ترتيب الصفوف الأصلي.
+      let lastRegistrationIndex = -1;
+      for (let rowIndex = 0; rowIndex < rows.length; rowIndex++) {
+        if (NLP.normalize(getRowText(rows[rowIndex])).includes("بدايه قيد")) {
+          lastRegistrationIndex = rowIndex;
+        }
+      }
+      if (lastRegistrationIndex >= 0) {
+        rows = rows.slice(lastRegistrationIndex);
+      }
 
       // جلب المواد صفاً بصف واحدة تلو الأخرى مع حفظ رقم الصف الفعلي rowIndex
       for (let i = 0; i < rows.length; i++) {
@@ -246,7 +254,8 @@
           const grade = getText(cells[colMap.grade]);
 
           if (code && subject && !code.includes("كود") && hours !== "0.0" && hours !== "0" && grade !== "" && !grade.includes("معفى") && !grade.includes("UNKNOWN")) {
-            const rowIndex = typeof r.rowIndex === "number" ? r.rowIndex : i;
+            // رقم تسلسلي موحد يحافظ على ترتيب الصفوف حتى عند تعدد الجداول.
+            const rowIndex = i;
             const courseObj = { code, subject, hours, grade, rowIndex };
             const targetArr = curStage === "master" ? masterCourses : phdCourses;
             const nCode = normCourseCode(code);
