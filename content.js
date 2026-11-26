@@ -130,21 +130,28 @@
     }
 
     // 2. استخراج كشف الدرجات مباشرة من الجدول الداخلي باستخدام textContent
-    const candidateTables = Array.from(doc.querySelectorAll("#cont_win_3002_divTranscript table, [id*='divTranscript'] table"));
-    let transcriptTable = candidateTables.find(t => !t.querySelector("table")) || candidateTables[0] || null;
-    if (!transcriptTable) {
-      const allTables = Array.from(doc.querySelectorAll("table"));
-      for (const tbl of allTables) {
-        if (tbl.querySelector("table")) continue; // تجاوز الجداول الحاوية والبحث في الجداول الداخلية فقط
+    // جمع جداول كشف الدرجات الفعلية فقط، مع استبعاد الجداول الحاوية.
+    // تُعكس أولوية ربط الجداول بعلامات «بداية قيد»، بينما يظل ترتيب الصفوف
+    // داخل كل جدول كما هو دون عكس المواد نفسها.
+    let transcriptTables = Array.from(
+      doc.querySelectorAll("#cont_win_3002_divTranscript table, [id*='divTranscript'] table")
+    ).filter(t => !t.querySelector("table"));
+
+    if (transcriptTables.length === 0) {
+      transcriptTables = Array.from(doc.querySelectorAll("table")).filter(tbl => {
+        if (tbl.querySelector("table")) return false;
         const txt = getText(tbl);
-        if (txt.includes("كود") && (txt.includes("المادة") || txt.includes("مقرر")) && (txt.includes("التقدير") || txt.includes("درجة"))) {
-          transcriptTable = tbl;
-          break;
-        }
-      }
+        return txt.includes("كود") &&
+          (txt.includes("المادة") || txt.includes("مقرر")) &&
+          (txt.includes("التقدير") || txt.includes("درجة"));
+      });
     }
 
-    if (transcriptTable) {
+    // الربط العكسي: آخر جدول يُعالج أولاً، وأول جدول يُربط بآخر بداية قيد.
+    // لا يتم استخدام reverse على صفوف الجدول، لذلك يظل ترتيب المواد الداخلي ثابتاً.
+    transcriptTables = transcriptTables.reverse();
+
+    if (transcriptTables.length > 0) {
       let curStage = "master";
       let detectedStage = "master";
       let masterCourses = [];
@@ -160,7 +167,7 @@
       const failingGrades = new Set(["F", "FA", "W", "I", "UW", "NP", "غ", "راسب"]);
 
       let colMap = { code: 3, subject: 2, hours: 1, grade: 0 };
-      const rows = Array.from(transcriptTable.querySelectorAll("tr"));
+      const rows = transcriptTables.flatMap(tbl => Array.from(tbl.querySelectorAll("tr")));
 
       // جلب المواد صفاً بصف واحدة تلو الأخرى مع حفظ رقم الصف الفعلي rowIndex
       for (let i = 0; i < rows.length; i++) {
