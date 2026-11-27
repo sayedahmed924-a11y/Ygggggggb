@@ -163,18 +163,34 @@
       const failingGrades = new Set(["F", "FA", "W", "I", "UW", "NP", "غ", "راسب"]);
 
       let colMap = { code: 3, subject: 2, hours: 1, grade: 0 };
-      let rows = transcriptTables.flatMap(tbl => Array.from(tbl.querySelectorAll("tr")));
+      const tableRows = transcriptTables.map(tbl => Array.from(tbl.querySelectorAll("tr")));
 
-      // عند تكرار «بداية قيد»، ابدأ من آخر ظهور لها فقط.
-      // هذا يستبعد كل المراحل/الفصول السابقة مع الحفاظ على ترتيب الصفوف الأصلي.
-      let lastRegistrationIndex = -1;
-      for (let rowIndex = 0; rowIndex < rows.length; rowIndex++) {
-        if (NLP.normalize(getRowText(rows[rowIndex])).includes("بدايه قيد")) {
-          lastRegistrationIndex = rowIndex;
+      // تحديد آخر «بداية قيد» في ترتيب الشهادة الأصلي أولاً،
+      // حتى لا يؤدي عكس جداول الترمين إلى اختيار بداية قيد أقدم أو مختلفة.
+      let lastRegistrationTableIndex = -1;
+      let lastRegistrationRowIndex = -1;
+      for (let tableIndex = 0; tableIndex < tableRows.length; tableIndex++) {
+        for (let rowIndex = 0; rowIndex < tableRows[tableIndex].length; rowIndex++) {
+          if (NLP.normalize(getRowText(tableRows[tableIndex][rowIndex])).includes("بدايه قيد")) {
+            lastRegistrationTableIndex = tableIndex;
+            lastRegistrationRowIndex = rowIndex;
+          }
         }
       }
-      if (lastRegistrationIndex >= 0) {
-        rows = rows.slice(lastRegistrationIndex);
+
+      // الاحتفاظ بآخر بداية قيد وما يليها فقط.
+      // جدول بداية القيد يظل أولاً، ثم تُعكس جداول الفصول التالية
+      // ليظهر الترم الأول قبل الترم الثاني، دون عكس صفوف المواد داخل أي جدول.
+      let rows = [];
+      if (lastRegistrationTableIndex >= 0) {
+        const registrationRows = tableRows[lastRegistrationTableIndex].slice(lastRegistrationRowIndex);
+        const semesterRows = tableRows
+          .slice(lastRegistrationTableIndex + 1)
+          .reverse()
+          .flat();
+        rows = registrationRows.concat(semesterRows);
+      } else {
+        rows = tableRows.flat();
       }
 
       // جلب المواد صفاً بصف واحدة تلو الأخرى مع حفظ رقم الصف الفعلي rowIndex
